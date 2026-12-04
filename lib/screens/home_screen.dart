@@ -1,6 +1,4 @@
-import 'notification_screen.dart';
 import 'package:flutter/material.dart';
-import '../constant.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
 import 'profile_screen.dart';
@@ -13,61 +11,87 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int selectedIndex = 0;
+  int _selectedIndex = 0;
 
-  final List<String> titles = [
-    'facebook',
-    'Notifications',
-    'Profile',
-  ];
-
-  final List<Widget> pages = [
+  final List<Widget> _screens = [
     const NewsfeedScreen(),
     const NotificationScreen(),
     const ProfileScreen(),
   ];
 
+  final List<String> _titles = [
+    'facebook',
+    'Notifications',
+    'Profile',
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  void _goBack() {
+    setState(() {
+      _selectedIndex = 0;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: appBackground,
+      backgroundColor: const Color(0xFFF1F5F9),
       appBar: AppBar(
-        backgroundColor: fbPrimary,
+        backgroundColor: const Color(0xFF1877F2),
+        foregroundColor: Colors.white,
+        automaticallyImplyLeading: false,
+        leading: _selectedIndex != 0
+            ? IconButton(
+                icon: const Icon(
+                  Icons.arrow_back,
+                  color: Colors.white,
+                ),
+                onPressed: _goBack,
+              )
+            : null,
         title: Text(
-          titles[selectedIndex],
-          style: const TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
+          _titles[_selectedIndex],
+          style: TextStyle(
             color: Colors.white,
+            fontSize: _selectedIndex == 0 ? 28 : 22,
+            fontWeight: FontWeight.bold,
           ),
         ),
+        centerTitle: false,
+        elevation: 0,
       ),
       body: IndexedStack(
-        index: selectedIndex,
-        children: pages,
+        index: _selectedIndex,
+        children: _screens,
       ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: selectedIndex,
-        type: BottomNavigationBarType.fixed,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
         backgroundColor: Colors.white,
-        selectedItemColor: fbPrimary,
+        selectedItemColor: const Color(0xFF1877F2),
         unselectedItemColor: Colors.grey,
-        onTap: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
+        type: BottomNavigationBarType.fixed,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
+            icon: Icon(Icons.notifications_outlined),
+            activeIcon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
             label: 'Profile',
           ),
         ],
