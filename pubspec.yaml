@@ -1,28 +1,38 @@
-
 name: fabian_mobprog2
-description: "Facebook Replication Application"
+description: "Facebook Replication Flutter Application."
 publish_to: 'none'
+
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: ^3.12.2
 
 dependencies:
   flutter:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
+<<<<<<< HEAD
   flutter_screenutil: ^5.9.3
   shared_preferences: ^2.5.3
   crypto: ^3.0.6
+=======
+  flutter_screenutil: 5.9.3
+>>>>>>> 0463fffca696fc94aa6de288bdc19500485f7545
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
   flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true
+<<<<<<< HEAD
 
   assets:
     - lib/assets/images/
+=======
+  assets:
+    - assets/images/
+>>>>>>> 0463fffca696fc94aa6de288bdc19500485f7545
