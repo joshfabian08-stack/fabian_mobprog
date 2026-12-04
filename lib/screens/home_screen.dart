@@ -1,3 +1,4 @@
+import 'notification_screen.dart';
 import 'package:flutter/material.dart';
 import '../constant.dart';
 import 'newsfeed_screen.dart';
